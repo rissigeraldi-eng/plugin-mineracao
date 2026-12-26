@@ -1,0 +1,281 @@
+# ==========================================================
+# Configuracao dos Menus GUI - MineracaoDireta
+# ==========================================================
+# Voce pode editar livremente:
+#   - permissoes (deixe '' para liberar para todos)
+#   - comandos (separe por virgula ou use lista YAML)
+#   - titulo e tamanho (multiplo de 9: 9, 18, 27, 36, 45, 54)
+#   - slot, material, data, quantidade, nome, lore, glow e acao
+#
+# Acoes disponiveis para botoes:
+#   TOGGLE_MINERACAO | ABRIR_VENDER | ABRIR_MINERACAO
+#   VENDER_AGORA     | TOGGLE_AUTO  | TOGGLE_SHIFT
+#   VER_PRECOS       | FECHAR       | NENHUMA
+#   COMANDO: <comando>  |  CONSOLE: <comando>
+#
+# Placeholders disponiveis em nomes e lores:
+#   %player%  %status%  %modo_venda%  %intervalo%
+#   %bonus_nome%  %bonus_porcentagem%
+#   %comando_mineracao%  %comando_vender%
+#   %comando_auto%  %comando_shift%
+# ==========================================================
+
+Mineracaodireta:
+  # Permissao necessaria para abrir o menu MineracaoDireta
+  # (jogadores com /mineracaodireta dar <jogador>, OP ou mineracaodireta.admin tambem tem acesso)
+  permissao: 'mineracaodireta.membro'
+  # Comandos separados por virgula para abrir este menu
+  comandos: 'mineracaodireta, mineracao'
+
+  titulo: '&8Mineracao Direta'
+  tamanho: 27
+
+  preencher-vazios:
+    ativado: true
+    material: 'STAINED_GLASS_PANE'
+    data: 7
+    nome: ' '
+    lore: []
+    glow: false
+
+  itens:
+    toggle:
+      ativo: true
+      slot: 11
+      acao: 'TOGGLE_MINERACAO'
+      ativado:
+        material: 'EMERALD_BLOCK'
+        data: 0
+        quantidade: 1
+        nome: '&aMineracao Direta: ATIVADA'
+        lore:
+          - '&7Os drops dos blocos vao direto'
+          - '&7para o seu inventario.'
+          - ''
+          - '&aClique para desativar.'
+        glow: true
+      desativado:
+        material: 'REDSTONE_BLOCK'
+        data: 0
+        quantidade: 1
+        nome: '&cMineracao Direta: DESATIVADA'
+        lore:
+          - '&7Os drops dos blocos caem'
+          - '&7normalmente no chao.'
+          - ''
+          - '&eClique para ativar.'
+        glow: false
+
+    vender:
+      ativo: true
+      slot: 15
+      acao: 'ABRIR_VENDER'
+      material: 'GOLD_INGOT'
+      data: 0
+      quantidade: 1
+      nome: '&eMenu de Venda'
+      lore:
+        - '&7Abra o menu de vendas para'
+        - '&7vender agora ou configurar:'
+        - '&8- &fVender Automatico'
+        - '&8- &fVender por Shift'
+        - ''
+        - '&7Bonus ativo: &a%bonus_nome% &7(+%bonus_porcentagem%%)'
+        - ''
+        - '&eClique para abrir o menu de venda.'
+      glow: false
+
+    info:
+      ativo: true
+      slot: 22
+      acao: 'NENHUMA'
+      material: 'BOOK'
+      data: 0
+      quantidade: 1
+      nome: '&eInformacoes'
+      lore:
+        - '&7Ao ativar a mineracao direta,'
+        - '&7todos os drops vao para seu inventario.'
+        - ''
+        - '&7Comandos:'
+        - '&8- &f/%comando_mineracao% &7(este menu)'
+        - '&8- &f/%comando_vender% &7(menu de venda)'
+        - '&8- &f/%comando_auto% &7(venda automatica)'
+        - '&8- &f/%comando_shift% &7(venda por shift)'
+      glow: false
+
+    fechar:
+      ativo: true
+      slot: 26
+      acao: 'FECHAR'
+      material: 'BARRIER'
+      data: 0
+      quantidade: 1
+      nome: '&cFechar'
+      lore:
+        - '&7Clique para fechar o menu.'
+      glow: false
+
+Vender:
+  # Permissao necessaria para abrir o menu de venda (/vender)
+  permissao: 'mineracaodireta.vender'
+  # Comandos separados por virgula para abrir este menu
+  comandos: 'vender, sell'
+
+  # Configuracao do sistema de Vender Automatico
+  automatico:
+    permissao: 'vender.automatico'
+    comandos: 'vender.automatico'
+    intervalo-segundos: 5
+    # Se true, vende todos os itens vendaveis do inventario mesmo se vender-todos for false no vender.yml
+    vender-tudo-inventario: true
+    # Enviar mensagem no chat quando o modo automatico vender itens
+    notificar: true
+
+  # Configuracao do sistema de Vender por Shift
+  shift:
+    permissao: 'vender.shift'
+    comandos: 'vender.shift'
+    # Tempo minimo entre vendas ao apertar Shift (evita spam)
+    cooldown-segundos: 1.0
+    # Se true, vende todos os itens vendaveis do inventario mesmo se vender-todos for false no vender.yml
+    vender-tudo-inventario: true
+    # Enviar mensagem quando apertar Shift sem itens vendaveis (recomendado: false)
+    notificar-sem-itens: false
+
+  titulo: '&8Menu de Venda'
+  tamanho: 27
+
+  preencher-vazios:
+    ativado: true
+    material: 'STAINED_GLASS_PANE'
+    data: 7
+    nome: ' '
+    lore: []
+    glow: false
+
+  itens:
+    vender_agora:
+      ativo: true
+      slot: 11
+      acao: 'VENDER_AGORA'
+      material: 'GOLD_INGOT'
+      data: 0
+      quantidade: 1
+      nome: '&aVender Itens Agora'
+      lore:
+        - '&7Modo atual: &f%modo_venda%'
+        - '&7Bonus ativo: &a%bonus_nome% &7(+%bonus_porcentagem%%)'
+        - ''
+        - '&eClique para vender seus itens.'
+      glow: false
+
+    automatico:
+      ativo: true
+      slot: 13
+      acao: 'TOGGLE_AUTO'
+      ativado:
+        material: 'HOPPER'
+        data: 0
+        quantidade: 1
+        nome: '&aVender Automatico: ATIVADO'
+        lore:
+          - '&7Seus itens vendaveis sao vendidos'
+          - '&7automaticamente a cada &f%intervalo%s&7.'
+          - ''
+          - '&7Comando: &f/%comando_auto%'
+          - '&aClique para desativar.'
+        glow: true
+      desativado:
+        material: 'HOPPER'
+        data: 0
+        quantidade: 1
+        nome: '&cVender Automatico: DESATIVADO'
+        lore:
+          - '&7Ative para vender seus itens'
+          - '&7automaticamente a cada &f%intervalo%s&7.'
+          - ''
+          - '&7Comando: &f/%comando_auto%'
+          - '&eClique para ativar.'
+        glow: false
+
+    shift:
+      ativo: true
+      slot: 15
+      acao: 'TOGGLE_SHIFT'
+      ativado:
+        material: 'LEATHER_BOOTS'
+        data: 0
+        quantidade: 1
+        nome: '&aVender por Shift: ATIVADO'
+        lore:
+          - '&7Aperte &fShift &7para vender os'
+          - '&7itens vendaveis do inventario.'
+          - ''
+          - '&7Comando: &f/%comando_shift%'
+          - '&aClique para desativar.'
+        glow: true
+      desativado:
+        material: 'LEATHER_BOOTS'
+        data: 0
+        quantidade: 1
+        nome: '&cVender por Shift: DESATIVADO'
+        lore:
+          - '&7Ative para vender itens ao'
+          - '&7apertar &fShift&7.'
+          - ''
+          - '&7Comando: &f/%comando_shift%'
+          - '&eClique para ativar.'
+        glow: false
+
+    voltar:
+      ativo: true
+      slot: 18
+      acao: 'ABRIR_MINERACAO'
+      material: 'ARROW'
+      data: 0
+      quantidade: 1
+      nome: '&eVoltar'
+      lore:
+        - '&7Voltar ao menu Mineracao Direta.'
+      glow: false
+
+    precos:
+      ativo: true
+      slot: 22
+      acao: 'VER_PRECOS'
+      material: 'BOOK'
+      data: 0
+      quantidade: 1
+      nome: '&eTabela de Precos'
+      lore:
+        - '&7Bonus ativo: &a%bonus_nome% &7(+%bonus_porcentagem%%)'
+        - ''
+        - '&eClique para ver os precos no chat.'
+      glow: false
+
+    fechar:
+      ativo: true
+      slot: 26
+      acao: 'FECHAR'
+      material: 'BARRIER'
+      data: 0
+      quantidade: 1
+      nome: '&cFechar'
+      lore:
+        - '&7Clique para fechar o menu.'
+      glow: false
+
+mensagens:
+  somente-jogador: '&cEste comando so pode ser usado por um jogador.'
+  sem-permissao-mineracao: '&cVoce nao tem permissao para abrir o menu MineracaoDireta.'
+  sem-permissao-vender: '&cVoce nao tem permissao para acessar o sistema de venda.'
+  sem-permissao-auto: '&cVoce nao tem permissao para usar o vender automatico.'
+  sem-permissao-shift: '&cVoce nao tem permissao para usar o vender por shift.'
+  mineracao-ativada: '&aMineracao direta ativada.'
+  mineracao-desativada: '&cMineracao direta desativada.'
+  auto-ativado: '&aVender automatico ativado! &7(a cada %intervalo%s)'
+  auto-desativado: '&cVender automatico desativado.'
+  shift-ativado: '&aVender por shift ativado! &7(aperte Shift para vender)'
+  shift-desativado: '&cVender por shift desativado.'
+  recarregado: '&aMineracaoDireta, vender.yml e Menus.yml recarregados com sucesso.'
