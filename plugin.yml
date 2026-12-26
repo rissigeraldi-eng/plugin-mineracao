@@ -1,0 +1,37 @@
+name: MineracaoDireta
+main: br.com.rael.mineracaodireta.MineracaoDireta
+version: 1.4.0
+author: Rael
+softdepend: [Vault]
+commands:
+  mineracaodireta:
+    description: Abre o menu de MineracaoDireta e gerencia acessos.
+    usage: /mineracaodireta [dar|retirar] <jogador> | reload
+permissions:
+  mineracaodireta.admin:
+    description: Administra o MineracaoDireta e concede acessos.
+    default: op
+  mineracaodireta.membro:
+    description: Permite abrir o menu MineracaoDireta.
+    default: false
+  mineracaodireta.usar:
+    description: Permissao legada para abrir o menu MineracaoDireta.
+    default: false
+  mineracaodireta.vender:
+    description: Permite abrir o menu de venda e usar comandos de venda.
+    default: true
+  vender.automatico:
+    description: Permite ativar e usar o vender automatico.
+    default: false
+  vender.shift:
+    description: Permite ativar e usar o vender por shift.
+    default: false
+  mineracao.membro.bonus:
+    description: Bonus de venda para membro.
+    default: false
+  mineracao.vip.bonus:
+    description: Bonus de venda para vip.
+    default: false
+  mineracao.mvp.bonus:
+    description: Bonus de venda para mvp.
+    default: false
