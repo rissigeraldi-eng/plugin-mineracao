@@ -1,0 +1,33 @@
+venda:
+  vender-todos: true
+
+  # Voce pode usar nome do material OU codigo numerico (ID / ID:DATA).
+  # Exemplos com codigo numerico:
+  #   '351:4':        # Lapis Lazuli
+  #     preco: 50.0
+  #   '21':           # Bloco de Minerio de Lapis Lazuli
+  #     preco: 120.0
+  #   '388':          # Esmeralda
+  #     preco: 250.0
+  itens:
+    DIAMOND:
+      preco: 500.0
+    EMERALD:
+      preco: 250.0
+    GOLD_INGOT:
+      preco: 100.0
+    IRON_INGOT:
+      preco: 50.0
+
+  bonus:
+    membro:
+      permissao: "mineracao.membro.bonus"
+      porcentagem: 20
+
+    vip:
+      permissao: "mineracao.vip.bonus"
+      porcentagem: 50
+
+    mvp:
+      permissao: "mineracao.mvp.bonus"
+      porcentagem: 75
