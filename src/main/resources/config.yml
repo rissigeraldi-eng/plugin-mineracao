@@ -1,2 +1,7 @@
+permissoes: []
+ativos: []
+vender-automatico-ativos: []
+vender-shift-ativos: []
+
 licenca:
   license-key: "SUA-CHAVE-AQUI"
